@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DzStartup Hub - منصة النظام البيئي للشركات الناشئة الجزائرية">
+  <meta name="keywords" content="startups, Algeria, Algérie, startups algériennes, innovation, financement">
+  <meta property="og:title" content="DzStartup Hub">
+  <meta property="og:description" content="منصة النظام البيئي للشركات الناشئة الجزائرية">
+  <title>DzStartup Hub | منصة الشركات الناشئة الجزائرية</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rtl" data-theme="dark">
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-logo">DzStartup<span style="color:#e53935">.</span>Hub</div>
+    <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
+    <div class="loading-text" id="loading-text">جارٍ التحميل...</div>
+  </div>
+
+  <!-- Edit Mode Bar -->
+  <div class="edit-mode-bar" id="edit-mode-bar">
+    <span>🎨 وضع التحرير المباشر نشط - انقر على أي نص لتعديله</span>
+    <div style="display:flex;gap:1rem">
+      <button onclick="saveInlineEdits()" style="padding:0.4rem 1.2rem;border-radius:50px;background:#fff;color:#00c853;border:none;cursor:pointer;font-weight:700">حفظ التغييرات</button>
+      <button onclick="exitEditMode()" style="padding:0.4rem 1.2rem;border-radius:50px;background:rgba(255,255,255,0.2);color:#fff;border:none;cursor:pointer">خروج</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" data-lang-ar="DzStartup.Hub" data-lang-fr="DzStartup.Hub" data-lang-en="DzStartup.Hub">
+        DzStartup<span>.</span>Hub
+      </div>
+
+      <div class="nav-links">
+        <a href="#about" data-i18n="nav_about">عن المنصة</a>
+        <a href="#label" data-i18n="nav_label">لاصق الشركة</a>
+        <a href="#timeline" data-i18n="nav_timeline">مراحل التسجيل</a>
+        <a href="#events" data-i18n="nav_events">الفعاليات</a>
+        <a href="#funding" data-i18n="nav_funding">التمويل</a>
+        <a href="#stories" data-i18n="nav_stories">قصص النجاح</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn" onclick="setLanguage('ar')" id="lang-ar">ع</button>
+          <button class="lang-btn" onclick="setLanguage('fr')" id="lang-fr">Fr</button>
+          <button class="lang-btn" onclick="setLanguage('en')" id="lang-en">En</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الثيم">🌙</button>
+        <a href="#" class="nav-cta" onclick="openAdminLogin(event)" data-i18n="nav_cta">ابدأ الآن</a>
+        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">عن المنصة</a>
+    <a href="#label" onclick="closeMobileMenu()" data-i18n="nav_label">لاصق الشركة</a>
+    <a href="#timeline" onclick="closeMobileMenu()" data-i18n="nav_timeline">مراحل التسجيل</a>
+    <a href="#events" onclick="closeMobileMenu()" data-i18n="nav_events">الفعاليات</a>
+    <a href="#funding" onclick="closeMobileMenu()" data-i18n="nav_funding">التمويل</a>
+    <a href="#stories" onclick="closeMobileMenu()" data-i18n="nav_stories">قصص النجاح</a>
+    <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">تواصل معنا</a>
+  </div>
+
+  <!-- ============ MAIN SITE ============ -->
+  <main id="main-site">
+
+    <!-- === HERO SECTION === -->
+    <section id="hero">
+      <div class="hero-bg-grid"></div>
+      <canvas id="particles-canvas"></canvas>
+      <div class="hero-glow" id="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            <span data-i18n="hero_badge">النظام البيئي الرقمي الجزائري</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">
+            <span data-i18n="hero_title_1">أطلق</span>
+            <span class="highlight" data-i18n="hero_title_2"> شركتك الناشئة</span>
+            <br>
+            <span data-i18n="hero_title_3">في</span>
+            <span class="accent"> الجزائر</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle" id="hero-subtitle">
+            منصة متكاملة تربط رواد الأعمال بالمستثمرين والحاضنات وبرامج الدعم الحكومي لبناء مستقبل رقمي مزدهر في الجزائر.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-primary magnetic" data-i18n="hero_cta1">
+              <span style="position:relative;z-index:1">🚀 ابدأ رحلتك</span>
+            </button>
+            <button class="btn-secondary magnetic" data-i18n="hero_cta2">
+              <span>▶ اكتشف المنصة</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-counter="2400" data-suffix="+">0</div>
+              <div class="hero-stat-label" data-i18n="stat1">شركة ناشئة</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-counter="850" data-suffix="M+">0</div>
+              <div class="hero-stat-label" data-i18n="stat2">دولار تمويل</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-counter="48" data-suffix="">0</div>
+              <div class="hero-stat-label" data-i18n="stat3">ولاية جزائرية</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-counter="320" data-suffix="+">0</div>
+              <div class="hero-stat-label" data-i18n="stat4">مستثمر نشط</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- Floating Cards -->
+          <div class="hero-card-3d">
+            <div class="hero-card-icon">📈</div>
+            <div class="hero-card-title" data-i18n="hcard1_title">نمو الشركات الناشئة</div>
+            <div class="hero-card-value">+347%</div>
+            <div class="hero-card-trend">↑ 2024 مقارنة بـ 2021</div>
+            <div class="mini-chart">
+              <svg viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="0,35 40,28 80,20 120,12 160,8 200,3" stroke="#00c853" stroke-width="2" fill="none"/>
+                <polygon points="0,35 40,28 80,20 120,12 160,8 200,3 200,40 0,40" fill="url(#g1)" opacity="0.3"/>
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-card-3d">
+            <div class="hero-card-icon">💰</div>
+            <div class="hero-card-title" data-i18n="hcard2_title">إجمالي الاستثمارات</div>
+            <div class="hero-card-value">$850M</div>
+            <div class="hero-card-trend">💹 رقم قياسي في 2024</div>
+          </div>
+          <div class="hero-card-3d">
+            <div class="hero-card-icon">🏆</div>
+            <div class="hero-card-title" data-i18n="hcard3_title">حاملو لاصق الشركة</div>
+            <div class="hero-card-value">2,400+</div>
+            <div class="hero-card-trend">🇩🇿 عبر الجزائر</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === ABOUT SECTION === -->
+    <section id="about">
+      <div class="section-container">
+        <div class="about-main-content">
+          <div class="about-text-block">
+            <div class="section-badge" data-i18n="about_badge">عن النظام البيئي</div>
+            <h2 class="section-title" id="about-title">
+              <span data-i18n="about_title_1">الجزائر تتحول</span>
+              <br><span class="gradient-text" data-i18n="about_title_2">إلى قوة تقنية</span>
+            </h2>
+            <p class="section-subtitle" data-i18n="about_subtitle" id="about-subtitle">
+              تشهد الجزائر ثورة حقيقية في عالم ريادة الأعمال، مع دعم حكومي غير مسبوق وجيل شاب مبتكر يصنع الفارق على المستوى القاري والدولي.
+            </p>
+            <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="document.getElementById('label').scrollIntoView({behavior:'smooth'})" data-i18n="about_cta">
+                <span style="position:relative;z-index:1">اكتشف لاصق الشركة</span>
+              </button>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="about-visual-inner">
+              <div class="ecosystem-circle">
+                <div class="ecosystem-circle-inner">🇩🇿</div>
+              </div>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.5rem" data-i18n="about_ecosystem">النظام البيئي الجزائري</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card aos-init" data-delay="0">
+            <div class="about-icon">🚀</div>
+            <h3 data-i18n="about_card1_title">ما هي الشركة الناشئة؟</h3>
+            <p data-i18n="about_card1_desc">الشركة الناشئة هي مشروع تجاري يقوم على نموذج عمل قابل للتوسع، يستخدم التكنولوجيا لحل مشكلة حقيقية وتحقيق نمو سريع في السوق.</p>
+          </div>
+          <div class="about-card aos-init" data-delay="100">
+            <div class="about-icon">🌍</div>
+            <h3 data-i18n="about_card2_title">النظام البيئي الجزائري</h3>
+            <p data-i18n="about_card2_desc">أكثر من 2400 شركة ناشئة معتمدة، مع شبكة متكاملة من الحاضنات والمسرِّعات والمستثمرين ومراكز الابتكار عبر كل الولايات.</p>
+          </div>
+          <div class="about-card aos-init" data-delay="200">
+            <div class="about-icon">💡</div>
+            <h3 data-i18n="about_card3_title">فرص الابتكار الرقمي</h3>
+            <p data-i18n="about_card3_desc">قطاعات الفينتك، الأغري-تك، الإيدو-تك والتجارة الإلكترونية تشهد طفرة غير مسبوقة مع دعم حكومي مباشر وضمانات تمويلية.</p>
+          </div>
+          <div class="about-card aos-init" data-delay="300">
+            <div class="about-icon">🎓</div>
+            <h3 data-i18n="about_card4_title">ثقافة ريادة الأعمال</h3>
+            <p data-i18n="about_card4_desc">برامج تدريبية ومسابقات للشباب المقاول وشراكات مع الجامعات لتعزيز روح الابتكار والمبادرة في أوساط الجيل الجديد.</p>
+          </div>
+          <div class="about-card aos-init" data-delay="400">
+            <div class="about-icon">🤝</div>
+            <h3 data-i18n="about_card5_title">شراكات دولية</h3>
+            <p data-i18n="about_card5_desc">تعاون مع كبرى المنصات العالمية كـ Google for Startups وMeta وMicrosoft لتمكين الشركات الجزائرية من الوصول لأسواق عالمية.</p>
+          </div>
+          <div class="about-card aos-init" data-delay="500">
+            <div class="about-icon">📊</div>
+            <h3 data-i18n="about_card6_title">مؤشرات النمو</h3>
+            <p data-i18n="about_card6_desc">ارتفاع حجم الاستثمار بنسبة 347% خلال ثلاث سنوات مع توقعات بأن تبلغ قيمة السوق مليار دولار بحلول 2026.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === STARTUP LABEL SECTION === -->
+    <section id="label">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="label_badge">الاعتراف الرسمي</div>
+          <h2 class="section-title">
+            <span data-i18n="label_title_1">لاصق الشركة الناشئة</span>
+            <br><span class="gradient-text" data-i18n="label_title_2">بوابتك للنجاح</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="label_subtitle">
+            احصل على الاعتراف الرسمي من الدولة الجزائرية واستفد من مزايا استثنائية تدعم نمو مشروعك وتفتح أمامك أبواب التمويل.
+          </p>
+        </div>
+
+        <div class="label-grid">
+          <div class="label-card aos-init">
+            <div class="label-card-content">
+              <div style="font-size:3rem;margin-bottom:1rem">🏷️</div>
+              <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:1rem" data-i18n="label_card1_title">ما هو لاصق الشركة الناشئة؟</h3>
+              <p style="color:var(--text-secondary);line-height:1.8" data-i18n="label_card1_desc">
+                لاصق الشركة الناشئة هو اعتراف رسمي تمنحه الوكالة الوطنية للشركات الناشئة (ANSE) للمشاريع المبتكرة التي تستوفي معاييراً محددة، مما يخولها الاستفادة من حزمة مزايا استثنائية.
+              </p>
+            </div>
+          </div>
+          <div class="label-card aos-init" data-delay="100">
+            <div class="label-card-content">
+              <div style="font-size:3rem;margin-bottom:1rem">⚡</div>
+              <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:1rem" data-i18n="label_card2_title">المزايا والامتيازات</h3>
+              <ul style="color:var(--text-secondary);line-height:2;list-style:none">
+                <li>✅ <span data-i18n="label_adv1">إعفاء ضريبي لمدة 10 سنوات</span></li>
+                <li>✅ <span data-i18n="label_adv2">تخفيض رسوم براءات الاختراع بنسبة 90%</span></li>
+                <li>✅ <span data-i18n="label_adv3">الأولوية في الصفقات العمومية</span></li>
+                <li>✅ <span data-i18n="label_adv4">الوصول لبرامج التمويل الحكومي</span></li>
+                <li>✅ <span data-i18n="label_adv5">دعم في التصدير والأسواق الدولية</span></li>
+                <li>✅ <span data-i18n="label_adv6">تسهيلات في استيراد المعدات التقنية</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="label-requirements aos-init">
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;text-align:center" data-i18n="label_req_title">معايير الأهلية للحصول على اللاصق</h3>
+          <div class="requirement-item">
+            <div class="req-icon">📅</div>
+            <div class="req-text">
+              <h4 data-i18n="req1_title">أقل من 8 سنوات</h4>
+              <p data-i18n="req1_desc">يجب أن يكون عمر الشركة أقل من 8 سنوات من تاريخ تأسيسها القانوني</p>
+            </div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-icon">👥</div>
+            <div class="req-text">
+              <h4 data-i18n="req2_title">أقل من 250 موظف</h4>
+              <p data-i18n="req2_desc">يشترط ألا يتجاوز عدد الموظفين الدائمين 250 شخصاً</p>
+            </div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-icon">💡</div>
+            <div class="req-text">
+              <h4 data-i18n="req3_title">معيار الابتكار</h4>
+              <p data-i18n="req3_desc">يجب أن يكون المشروع مبتكراً ويقدم حلاً تقنياً أو رقمياً لمشكلة حقيقية في السوق</p>
+            </div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-icon">📈</div>
+            <div class="req-text">
+              <h4 data-i18n="req4_title">إمكانية النمو والتوسع</h4>
+              <p data-i18n="req4_desc">أن يكون نموذج العمل قابلاً للتوسع والانتشار على المستوى الوطني أو الدولي</p>
+            </div>
+          </div>
+          <div class="requirement-item">
+            <div class="req-icon">🏛️</div>
+            <div class="req-text">
+              <h4 data-i18n="req5_title">التسجيل القانوني</h4>
+              <p data-i18n="req5_desc">وجود سجل تجاري ساري المفعول وإقامة في الجزائر</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === TIMELINE SECTION === -->
+    <section id="timeline">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="timeline_badge">الخطوات</div>
+          <h2 class="section-title">
+            <span data-i18n="timeline_title_1">مراحل التسجيل</span>
+            <br><span class="gradient-text" data-i18n="timeline_title_2">والحصول على اللاصق</span>
+          </h2>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line"></div>
+
+          <div class="timeline-item aos-init">
+            <div class="timeline-content">
+              <div class="timeline-step" data-i18n="step1">الخطوة 01</div>
+              <h3 data-i18n="timeline1_title">إنشاء الحساب</h3>
+              <p data-i18n="timeline1_desc">سجّل حسابك على منصة startup.dz وأكمل ملفك الشخصي بمعلومات المشروع والمؤسسين.</p>
+            </div>
+            <div class="timeline-node">🔐</div>
+            <div class="timeline-empty"></div>
+          </div>
+
+          <div class="timeline-item aos-init" data-delay="100">
+            <div class="timeline-empty"></div>
+            <div class="timeline-node">📝</div>
+            <div class="timeline-content">
+              <div class="timeline-step" data-i18n="step2">الخطوة 02</div>
+              <h3 data-i18n="timeline2_title">تقديم الملف</h3>
+              <p data-i18n="timeline2_desc">قدّم ملف طلبك مع جميع الوثائق المطلوبة: العقود التجارية، خطة العمل، ومعايير الابتكار.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item aos-init" data-delay="200">
+            <div class="timeline-content">
+              <div class="timeline-step" data-i18n="step3">الخطوة 03</div>
+              <h3 data-i18n="timeline3_title">مرحلة التحقق</h3>
+              <p data-i18n="timeline3_desc">تقوم لجنة متخصصة من ANSE بدراسة ملفك والتحقق من استيفاء جميع معايير الأهلية خلال 30 يوماً.</p>
+            </div>
+            <div class="timeline-node">🔍</div>
+            <div class="timeline-empty"></div>
+          </div>
+
+          <div class="timeline-item aos-init" data-delay="300">
+            <div class="timeline-empty"></div>
+            <div class="timeline-node">✅</div>
+            <div class="timeline-content">
+              <div class="timeline-step" data-i18n="step4">الخطوة 04</div>
+              <h3 data-i18n="timeline4_title">الموافقة والاعتماد</h3>
+              <p data-i18n="timeline4_desc">بعد الموافقة، تحصل على شهادة لاصق الشركة الناشئة الرسمية وتُدرج في قاعدة بيانات الشركات المعتمدة.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item aos-init" data-delay="400">
+            <div class="timeline-content">
+              <div class="timeline-step" data-i18n="step5">الخطوة 05</div>
+              <h3 data-i18n="timeline5_title">الوصول إلى التمويل</h3>
+              <p data-i18n="timeline5_desc">استفد فوراً من كل المزايا: الإعفاءات الضريبية، برامج الدعم المالي، الحاضنات وفرص الاستثمار.</p>
+            </div>
+            <div class="timeline-node">🚀</div>
+            <div class="timeline-empty"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === EVENTS SECTION === -->
+    <section id="events">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="events_badge">الفعاليات والملتقيات</div>
+          <h2 class="section-title">
+            <span data-i18n="events_title_1">فعاليات</span>
+            <span class="gradient-text" data-i18n="events_title_2"> النظام البيئي</span>
+          </h2>
+        </div>
+
+        <div class="events-search">
+          <input type="text" id="event-search" placeholder="ابحث عن فعالية..." oninput="filterEvents()" data-i18n-placeholder="events_search">
+          <span class="events-search-icon">🔍</span>
+        </div>
+
+        <div class="events-filters">
+          <button class="filter-btn active" onclick="filterByType('all')" data-i18n="filter_all">الكل</button>
+          <button class="filter-btn" onclick="filterByType('conference')" data-i18n="filter_conf">مؤتمرات</button>
+          <button class="filter-btn" onclick="filterByType('workshop')" data-i18n="filter_ws">ورشات</button>
+          <button class="filter-btn" onclick="filterByType('meetup')" data-i18n="filter_meetup">ملتقيات</button>
+          <button class="filter-btn" onclick="filterByType('hackathon')" data-i18n="filter_hack">هاكاثون</button>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+          <!-- Events populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === FUNDING SECTION === -->
+    <section id="funding">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="funding_badge">التمويل والاستثمار</div>
+          <h2 class="section-title">
+            <span data-i18n="funding_title_1">اكتشف فرص</span>
+            <span class="gradient-text" data-i18n="funding_title_2"> التمويل</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="funding_subtitle">
+            شبكة متكاملة من الحاضنات والمسرِّعات والمستثمرين لدعم كل مرحلة من مراحل نمو مشروعك.
+          </p>
+        </div>
+
+        <div class="funding-grid" id="funding-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === SUCCESS STORIES === -->
+    <section id="stories">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="stories_badge">قصص ملهمة</div>
+          <h2 class="section-title">
+            <span data-i18n="stories_title_1">شركات جزائرية</span>
+            <span class="gradient-text" data-i18n="stories_title_2"> تُحدث الفارق</span>
+          </h2>
+        </div>
+
+        <div class="stories-grid" id="stories-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === FAQ SECTION === -->
+    <section id="faq">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="faq_badge">الأسئلة الشائعة</div>
+          <h2 class="section-title">
+            <span data-i18n="faq_title_1">أجوبة على</span>
+            <span class="gradient-text" data-i18n="faq_title_2"> أسئلتك</span>
+          </h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === CONTACT SECTION === -->
+    <section id="contact">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="contact_badge">تواصل معنا</div>
+          <h2 class="section-title">
+            <span data-i18n="contact_title_1">نحن هنا</span>
+            <span class="gradient-text" data-i18n="contact_title_2"> لمساعدتك</span>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-card">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h4 data-i18n="contact_addr_title">العنوان</h4>
+                <p data-i18n="contact_addr" id="contact-address">حي الأمير خالد، الجزائر العاصمة 16000، الجزائر</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">📧</div>
+              <div>
+                <h4 data-i18n="contact_email_title">البريد الإلكتروني</h4>
+                <p id="contact-email">contact@dzstartup.dz</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4 data-i18n="contact_phone_title">الهاتف</h4>
+                <p id="contact-phone">+213 23 456 789</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <h4 data-i18n="contact_hours_title">ساعات العمل</h4>
+                <p data-i18n="contact_hours">الأحد - الخميس: 08:00 - 17:00</p>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a class="social-btn" href="#" target="_blank"><span>📘</span> Facebook</a>
+              <a class="social-btn" href="#" target="_blank"><span>📸</span> Instagram</a>
+              <a class="social-btn" href="#" target="_blank"><span>🐦</span> Twitter</a>
+              <a class="social-btn" href="#" target="_blank"><span>💼</span> LinkedIn</a>
+            </div>
+
+            <div class="map-placeholder">
+              🗺️
+              <p data-i18n="contact_map">الجزائر العاصمة، الجزائر</p>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <form onsubmit="submitContactForm(event)">
+              <div class="form-group">
+                <label data-i18n="form_name">الاسم الكامل</label>
+                <input type="text" placeholder="أدخل اسمك الكامل" data-i18n-placeholder="form_name_ph" required>
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_email">البريد الإلكتروني</label>
+                <input type="email" placeholder="example@email.com" required>
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_subject">الموضوع</label>
+                <select>
+                  <option value="" data-i18n="form_subject_select">اختر الموضوع</option>
+                  <option value="label" data-i18n="form_subject_label">لاصق الشركة الناشئة</option>
+                  <option value="funding" data-i18n="form_subject_funding">التمويل والاستثمار</option>
+                  <option value="events" data-i18n="form_subject_events">الفعاليات</option>
+                  <option value="other" data-i18n="form_subject_other">أخرى</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="form_message">رسالتك</label>
+                <textarea placeholder="اكتب رسالتك هنا..." data-i18n-placeholder="form_message_ph" required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;border:none">
+                <span style="position:relative;z-index:1" data-i18n="form_submit">إرسال الرسالة 📨</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">DzStartup<span style="-webkit-text-fill-color:#e53935;color:#e53935">.</span>Hub</div>
+          <p class="footer-description" data-i18n="footer_desc" id="footer-desc">
+            منصة النظام البيئي للشركات الناشئة الجزائرية - نربط رواد الأعمال بالفرص والموارد اللازمة لبناء مشاريع ناجحة.
+          </p>
+          <div class="footer-badges">
+            <span class="footer-badge">🇩🇿 مصنوع في الجزائر</span>
+            <span class="footer-badge">⚡ ANSE معتمد</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col1">روابط سريعة</h4>
+          <ul>
+            <li><a href="https://www.startup.dz" target="_blank">startup.dz</a></li>
+            <li><a href="https://www.moukawil.dz" target="_blank">moukawil.dz</a></li>
+            <li><a href="https://www.anade.dz" target="_blank">anade.dz</a></li>
+            <li><a href="https://www.algeriavenat.dz" target="_blank">Algeria Venture</a></li>
+            <li><a href="#" data-i18n="footer_link1">عن المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col2">البرامج</h4>
+          <ul>
+            <li><a href="#label" data-i18n="footer_link2">لاصق الشركة</a></li>
+            <li><a href="#timeline" data-i18n="footer_link3">كيفية التسجيل</a></li>
+            <li><a href="#funding" data-i18n="footer_link4">برامج التمويل</a></li>
+            <li><a href="#events" data-i18n="footer_link5">الفعاليات</a></li>
+            <li><a href="#stories" data-i18n="footer_link6">قصص النجاح</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col3">الدعم</h4>
+          <ul>
+            <li><a href="#faq" data-i18n="footer_link7">الأسئلة الشائعة</a></li>
+            <li><a href="#contact" data-i18n="footer_link8">تواصل معنا</a></li>
+            <li><a href="#" data-i18n="footer_link9">سياسة الخصوصية</a></li>
+            <li><a href="#" data-i18n="footer_link10">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footer-copyright" data-i18n="footer_copy">© 2024 DzStartup Hub. جميع الحقوق محفوظة.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">🔒 آمن ومشفر</span>
+          <span class="footer-badge">📱 متوافق مع الجوال</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">↑</button>
+
+  <!-- Chatbot Button -->
+  <button id="chatbot-btn" onclick="toggleChatbot()" title="مساعد ذكي">💬</button>
+
+  <!-- Chatbot Panel -->
+  <div class="chatbot-panel" id="chatbot-panel">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🤖</div>
+      <div>
+        <h4 data-i18n="chat_name">مساعد DzStartup</h4>
+        <p data-i18n="chat_status">متاح الآن</p>
+      </div>
+    </div>
+    <div class="chatbot-messages" id="chat-messages">
+      <div class="chat-msg bot" data-i18n="chat_welcome">مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chat-input" placeholder="اكتب رسالتك..." data-i18n-placeholder="chat_input" onkeypress="if(event.key==='Enter')sendChat()">
+      <button class="chatbot-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN LOGIN PAGE ============ -->
+  <div id="admin-login-page">
+    <div class="admin-login-container">
+      <div class="admin-login-card">
+        <div class="admin-login-logo">
+          <div class="logo-text">DzStartup Hub</div>
+          <p>لوحة تحكم المسؤول</p>
+        </div>
+        <div class="login-error" id="login-error">بيانات الدخول غير صحيحة. حاول مرة أخرى.</div>
+        <form onsubmit="handleLogin(event)">
+          <div class="login-form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="login-email" placeholder="أدخل بريدك الإلكتروني" required autocomplete="off">
+          </div>
+          <div class="login-form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="login-password" placeholder="أدخل كلمة المرور" required autocomplete="off">
+          </div>
+          <p class="login-attempts" id="login-attempts-msg"></p>
+          <button type="submit" class="login-btn" id="login-btn">دخول إلى لوحة التحكم</button>
+        </form>
+        <div class="login-back">
+          <a onclick="closeAdminLogin()">← العودة إلى الموقع</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <div id="admin-dashboard">
+    <!-- Sidebar -->
+    <div class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">DzStartup Hub</div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+        <div class="sidebar-user-info">
+          <div class="user-name" id="admin-user-name">Super Admin</div>
+          <div class="user-role" id="admin-user-role">مسؤول أعلى</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">لوحة التحكم</div>
+        <div class="sidebar-nav-item active" onclick="showAdminPanel('dashboard')">
+          <span class="nav-icon">📊</span><span class="nav-label">الإحصائيات</span>
+        </div>
+        <div class="sidebar-section-title">إدارة المحتوى</div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('hero-editor')">
+          <span class="nav-icon">��</span><span class="nav-label">قسم البطل</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('events-editor')">
+          <span class="nav-icon">📅</span><span class="nav-label">الفعاليات</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('funding-editor')">
+          <span class="nav-icon">💰</span><span class="nav-label">التمويل</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('stories-editor')">
+          <span class="nav-icon">🏆</span><span class="nav-label">قصص النجاح</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('faq-editor')">
+          <span class="nav-icon">❓</span><span class="nav-label">الأسئلة الشائعة</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('contact-editor')">
+          <span class="nav-icon">📞</span><span class="nav-label">معلومات التواصل</span>
+        </div>
+        <div class="sidebar-section-title">التصميم</div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('theme-editor')">
+          <span class="nav-icon">🎨</span><span class="nav-label">محرر الثيم</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('media-manager')">
+          <span class="nav-icon">🖼️</span><span class="nav-label">مدير الوسائط</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('settings')">
+          <span class="nav-icon">⚙️</span><span class="nav-label">الإعدادات</span>
+        </div>
+        <div class="sidebar-section-title">المستخدمون</div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('users')">
+          <span class="nav-icon">👥</span><span class="nav-label">إدارة المسؤولين</span>
+        </div>
+        <div class="sidebar-nav-item" onclick="showAdminPanel('activity')">
+          <span class="nav-icon">📋</span><span class="nav-label">سجل النشاط</span>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-logout" onclick="showAdminPanel('inline-edit')">
+          <span>✏️</span><span>التحرير المباشر</span>
+        </button>
+        <button class="sidebar-logout" onclick="adminLogout()" style="margin-top:0.5rem">
+          <span>🚪</span><span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Main -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-topbar-title">
+          <h2 id="admin-panel-title">لوحة الإحصائيات</h2>
+          <p id="admin-panel-subtitle">مرحباً، يمكنك إدارة جميع محتويات الموقع من هنا</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-btn topbar-btn-secondary" onclick="previewSite()">👁️ معاينة الموقع</button>
+          <button class="topbar-btn topbar-btn-primary" onclick="publishChanges()">🚀 نشر التغييرات</button>
+          <button class="admin-notification-btn" onclick="showNotifications()">
+            🔔<span class="notif-badge" id="notif-count">3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- === DASHBOARD PANEL === -->
+        <div class="admin-panel active" id="panel-dashboard">
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon" style="background:rgba(0,200,83,0.1)">🚀</div>
+                <span class="admin-stat-trend trend-up">+12%</span>
+              </div>
+              <div class="admin-stat-value">2,400</div>
+              <div class="admin-stat-label">الشركات الناشئة المسجلة</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon" style="background:rgba(59,130,246,0.1)">💰</div>
+                <span class="admin-stat-trend trend-up">+24%</span>
+              </div>
+              <div class="admin-stat-value">$850M</div>
+              <div class="admin-stat-label">إجمالي الاستثمارات</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon" style="background:rgba(245,158,11,0.1)">📅</div>
+                <span class="admin-stat-trend trend-up">+8%</span>
+              </div>
+              <div class="admin-stat-value" id="dash-events-count">6</div>
+              <div class="admin-stat-label">الفعاليات المجدولة</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon" style="background:rgba(229,57,53,0.1)">👁️</div>
+                <span class="admin-stat-trend trend-up">+33%</span>
+              </div>
+              <div class="admin-stat-value">48.5K</div>
+              <div class="admin-stat-label">زوار الشهر</div>
+            </div>
+          </div>
+
+          <div class="admin-charts-grid">
+            <div class="admin-chart-card">
+              <div class="chart-title">نمو الشركات الناشئة الشهري</div>
+              <div class="chart-container">
+                <div class="bar-chart">
+                  <div class="bar-item"><div class="bar" style="height:40%"></div><span class="bar-label">جان</span></div>
+                  <div class="bar-item"><div class="bar" style="height:55%"></div><span class="bar-label">فيف</span></div>
+                  <div class="bar-item"><div class="bar" style="height:45%"></div><span class="bar-label">مار</span></div>
+                  <div class="bar-item"><div class="bar" style="height:70%"></div><span class="bar-label">أفر</span></div>
+                  <div class="bar-item"><div class="bar" style="height:65%"></div><span class="bar-label">ماي</span></div>
+                  <div class="bar-item"><div class="bar" style="height:80%"></div><span class="bar-label">جوان</span></div>
+                  <div class="bar-item"><div class="bar" style="height:75%"></div><span class="bar-label">جول</span></div>
+                  <div class="bar-item"><div class="bar" style="height:90%"></div><span class="bar-label">أوت</span></div>
+                  <div class="bar-item"><div class="bar" style="height:85%"></div><span class="bar-label">سبت</span></div>
+                  <div class="bar-item"><div class="bar" style="height:95%"></div><span class="bar-label">أكت</span></div>
+                  <div class="bar-item"><div class="bar" style="height:88%"></div><span class="bar-label">نوف</span></div>
+                  <div class="bar-item"><div class="bar" style="height:100%"></div><span class="bar-label">ديس</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="admin-chart-card">
+              <div class="chart-title">توزيع القطاعات</div>
+              <div class="chart-container">
+                <div class="pie-chart-wrap">
+                  <div class="pie-chart"></div>
+                  <div class="pie-legend">
+                    <div class="pie-legend-item"><div class="legend-dot" style="background:#00c853"></div>فينتك (45%)</div>
+                    <div class="pie-legend-item"><div class="legend-dot" style="background:#3b82f6"></div>إيدو-تك (25%)</div>
+                    <div class="pie-legend-item"><div class="legend-dot" style="background:#e53935"></div>أغري-تك (15%)</div>
+                    <div class="pie-legend-item"><div class="legend-dot" style="background:#f59e0b"></div>أخرى (15%)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-chart-card">
+            <div class="chart-title" style="margin-bottom:1rem">آخر النشاطات</div>
+            <div class="activity-log" id="activity-log">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- === HERO EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-hero-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">تحرير قسم البطل (Hero)</div>
+            <div class="lang-tabs">
+              <div class="lang-tab active" onclick="switchLangTab(this,'ar')">العربية</div>
+              <div class="lang-tab" onclick="switchLangTab(this,'fr')">Français</div>
+              <div class="lang-tab" onclick="switchLangTab(this,'en')">English</div>
+            </div>
+            <div class="editor-card" id="hero-editor-form">
+              <div class="editor-form-group">
+                <label>العنوان الرئيسي</label>
+                <input type="text" class="editor-input" id="edit-hero-title" value="أطلق شركتك الناشئة في الجزائر">
+              </div>
+              <div class="editor-form-group">
+                <label>الوصف</label>
+                <textarea class="editor-textarea" id="edit-hero-subtitle">منصة متكاملة تربط رواد الأعمال بالمستثمرين والحاضنات وبرامج الدعم الحكومي لبناء مستقبل رقمي مزدهر في الجزائر.</textarea>
+              </div>
+              <div class="editor-grid-2">
+                <div class="editor-form-group">
+                  <label>نص الزر الأول</label>
+                  <input type="text" class="editor-input" id="edit-hero-btn1" value="🚀 ابدأ رحلتك">
+                </div>
+                <div class="editor-form-group">
+                  <label>نص الزر الثاني</label>
+                  <input type="text" class="editor-input" id="edit-hero-btn2" value="▶ اكتشف المنصة">
+                </div>
+              </div>
+              <div class="editor-section-title" style="margin-top:1rem">الإحصائيات</div>
+              <div class="editor-grid-2">
+                <div class="editor-form-group">
+                  <label>الإحصاء 1 (العدد)</label>
+                  <input type="number" class="editor-input" id="edit-stat1-num" value="2400">
+                </div>
+                <div class="editor-form-group">
+                  <label>الإحصاء 1 (التسمية)</label>
+                  <input type="text" class="editor-input" id="edit-stat1-label" value="شركة ناشئة">
+                </div>
+                <div class="editor-form-group">
+                  <label>الإحصاء 2 (العدد)</label>
+                  <input type="number" class="editor-input" id="edit-stat2-num" value="850">
+                </div>
+                <div class="editor-form-group">
+                  <label>الإحصاء 2 (التسمية)</label>
+                  <input type="text" class="editor-input" id="edit-stat2-label" value="دولار تمويل">
+                </div>
+              </div>
+              <div class="save-btn-row">
+                <button class="admin-cancel-btn" onclick="resetHeroEditor()">إعادة تعيين</button>
+                <button class="admin-save-btn" onclick="saveHeroContent()">💾 حفظ التغييرات</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- === EVENTS EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-events-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">إدارة الفعاليات</div>
+            <button class="admin-add-btn" onclick="openAddEventModal()">+ إضافة فعالية جديدة</button>
+            <div id="admin-events-list"></div>
+          </div>
+        </div>
+
+        <!-- === FUNDING EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-funding-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">إدارة بطاقات التمويل</div>
+            <button class="admin-add-btn" onclick="openAddFundingModal()">+ إضافة جهة تمويل</button>
+            <div id="admin-funding-list"></div>
+          </div>
+        </div>
+
+        <!-- === STORIES EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-stories-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">إدارة قصص النجاح</div>
+            <button class="admin-add-btn" onclick="openAddStoryModal()">+ إضافة قصة نجاح</button>
+            <div id="admin-stories-list"></div>
+          </div>
+        </div>
+
+        <!-- === FAQ EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-faq-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">إدارة الأسئلة الشائعة</div>
+            <button class="admin-add-btn" onclick="openAddFaqModal()">+ إضافة سؤال جديد</button>
+            <div id="admin-faq-list"></div>
+          </div>
+        </div>
+
+        <!-- === CONTACT EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-contact-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">تحرير معلومات التواصل</div>
+            <div class="editor-card">
+              <div class="editor-form-group">
+                <label>العنوان</label>
+                <input type="text" class="editor-input" id="edit-contact-address" value="حي الأمير خالد، الجزائر العاصمة 16000، الجزائر">
+              </div>
+              <div class="editor-form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" class="editor-input" id="edit-contact-email" value="contact@dzstartup.dz">
+              </div>
+              <div class="editor-form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" class="editor-input" id="edit-contact-phone" value="+213 23 456 789">
+              </div>
+              <div class="editor-form-group">
+                <label>وصف الفوتر</label>
+                <textarea class="editor-textarea" id="edit-footer-desc">منصة النظام البيئي للشركات الناشئة الجزائرية - نربط رواد الأعمال بالفرص والموارد اللازمة لبناء مشاريع ناجحة.</textarea>
+              </div>
+              <div class="save-btn-row">
+                <button class="admin-save-btn" onclick="saveContactContent()">💾 حفظ التغييرات</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- === THEME EDITOR PANEL === -->
+        <div class="admin-panel" id="panel-theme-editor">
+          <div class="editor-section">
+            <div class="editor-section-title">محرر الثيم والألوان</div>
+            <div class="editor-card">
+              <div class="editor-form-group">
+                <label>ألوان الثيم الرئيسية</label>
+                <div class="theme-colors">
+                  <div class="theme-color-item">
+                    <label>اللون الأساسي</label>
+                    <input type="color" id="color-primary" value="#00c853" onchange="applyThemeColor('primary', this.value)">
+                  </div>
+                  <div class="theme-color-item">
+                    <label>لون التمييز</label>
+                    <input type="color" id="color-accent" value="#e53935" onchange="applyThemeColor('accent', this.value)">
+                  </div>
+                  <div class="theme-color-item">
+                    <label>الخلفية</label>
+                    <input type="color" id="color-dark" value="#050a0e" onchange="applyThemeColor('dark', this.value)">
+                  </div>
+                  <div class="theme-color-item">
+                    <label>لون ثانوي</label>
+                    <input type="color" id="color-dark2" value="#0a1628" onchange="applyThemeColor('dark-2', this.value)">
+                  </div>
+                </div>
+              </div>
+              <div class="editor-form-group">
+                <label>نوع الخط</label>
+                <select class="editor-select" onchange="applyFont(this.value)">
+                  <option value="Cairo">Cairo (الافتراضي)</option>
+                  <option value="Tajawal">Tajawal</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Poppins">Poppins</option>
+                </select>
+              </div>
+              <div class="editor-form-group">
+                <label>شدة الحركات</label>
+                <select class="editor-select" id="animation-intensity">
+                  <option value="full">كاملة</option>
+                  <option value="reduced">مخففة</option>
+                  <option value="none">بدون حركات</option>
+                </select>
+              </div>
+              <div class="save-btn-row">
+                <button class="admin-save-btn" onclick="saveThemeSettings()">💾 حفظ الثيم</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- === MEDIA MANAGER PANEL === -->
+        <div class="admin-panel" id="panel-media-manager">
+          <div class="editor-section">
+            <div class="editor-section-title">مدير الوسائط</div>
+            <div class="editor-card">
+              <p style="color:rgba(255,255,255,0.5);margin-bottom:1rem;font-size:0.9rem">انقر على صورة لاستبدالها أو أضف وسائط جديدة</p>
+              <div class="media-grid">
+                <div class="media-item media-upload-btn" onclick="document.getElementById('media-upload').click()">
+                  <span>📤</span>
+                  <span style="font-size:0.75rem">رفع وسائط</span>
+                </div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+                <div class="media-item">🖼️</div>
+              </div>
+              <input type="file" id="media-upload" accept="image/*" style="display:none" onchange="handleMediaUpload(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- === SETTINGS PANEL === -->
+        <div class="admin-panel" id="panel-settings">
+          <div class="editor-section">
+            <div class="editor-section-title">إعدادات الموقع</div>
+            <div class="settings-grid">
+              <div class="settings-card">
+                <h4>إعدادات العامة</h4>
+                <div class="toggle-row">
+                  <span class="toggle-label">وضع الصيانة</span>
+                  <div class="toggle-switch" id="toggle-maintenance" onclick="toggleSetting('maintenance')"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">الوضع الليلي افتراضياً</span>
+                  <div class="toggle-switch on" id="toggle-darkmode" onclick="toggleSetting('darkmode')"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">الحركات والتأثيرات</span>
+                  <div class="toggle-switch on" id="toggle-animations" onclick="toggleSetting('animations')"></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">مؤشر الماوس المخصص</span>
+                  <div class="toggle-switch on" id="toggle-cursor" onclick="toggleSetting('cursor')"></div>
+                </div>
+              </div>
+              <div class="settings-card">
+                <h4>إعدادات اللغة</h4>
+                <div class="toggle-row">
+                  <span class="toggle-label">اللغة العربية (RTL)</span>
+                  <div class="toggle-switch on" onclick=""></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">اللغة الفرنسية</span>
+                  <div class="toggle-switch on" onclick=""></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">اللغة الإنجليزية</span>
+                  <div class="toggle-switch on" onclick=""></div>
+                </div>
+                <div class="editor-form-group" style="margin-top:1rem">
+                  <label>اللغة الافتراضية</label>
+                  <select class="editor-select" id="default-lang-setting">
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-card">
+                <h4>معلومات الموقع</h4>
+                <div class="editor-form-group">
+                  <label>اسم الموقع</label>
+                  <input type="text" class="editor-input" value="DzStartup Hub">
+                </div>
+                <div class="editor-form-group">
+                  <label>الوصف التعريفي</label>
+                  <textarea class="editor-textarea" style="min-height:80px">منصة النظام البيئي للشركات الناشئة الجزائرية</textarea>
+                </div>
+              </div>
+              <div class="settings-card">
+                <h4>إعدادات الإشعارات</h4>
+                <div class="toggle-row">
+                  <span class="toggle-label">الإشعارات النظامية</span>
+                  <div class="toggle-switch on" onclick=""></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">إشعارات البريد</span>
+                  <div class="toggle-switch on" onclick=""></div>
+                </div>
+                <div class="toggle-row">
+                  <span class="toggle-label">النوافذ المنبثقة</span>
+                  <div class="toggle-switch" onclick=""></div>
+                </div>
+              </div>
+            </div>
+            <div class="save-btn-row">
+              <button class="admin-save-btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- === USERS PANEL === -->
+        <div class="admin-panel" id="panel-users">
+          <div class="editor-section">
+            <div class="editor-section-title">إدارة المسؤولين</div>
+            <button class="admin-add-btn" onclick="openAddUserModal()">+ إضافة مسؤول جديد</button>
+            <div class="editor-card" style="overflow-x:auto">
+              <table class="users-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>الدور</th>
+                    <th>الحالة</th>
+                    <th>آخر دخول</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- === ACTIVITY PANEL === -->
+        <div class="admin-panel" id="panel-activity">
+          <div class="editor-section">
+            <div class="editor-section-title">سجل النشاط</div>
+            <div class="editor-card">
+              <div class="activity-log" id="full-activity-log" style="max-height:500px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- === INLINE EDIT PANEL === -->
+        <div class="admin-panel" id="panel-inline-edit">
+          <div class="editor-section">
+            <div class="editor-section-title">التحرير المباشر على الصفحة</div>
+            <div class="editor-card">
+              <p style="color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:1.5rem">
+                انقر على الزر أدناه لتفعيل وضع التحرير المباشر. ستتمكن من النقر على أي نص في الموقع وتعديله مباشرة.
+              </p>
+              <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                <button class="admin-save-btn" onclick="enableInlineEdit()">✏️ تفعيل التحرير المباشر</button>
+                <button class="admin-cancel-btn" onclick="closeAdminDashboard()">👁️ عرض الموقع</button>
+              </div>
+              <div style="margin-top:1.5rem;padding:1rem;background:rgba(0,200,83,0.05);border:1px solid rgba(0,200,83,0.2);border-radius:12px">
+                <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.8">
+                  💡 <strong>تلميح:</strong> بعد التفعيل، انقر على أي نص أو عنوان في الموقع لتعديله. اضغط على "حفظ التغييرات" عند الانتهاء.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="admin-modal-overlay" id="admin-modal">
+    <div class="admin-modal">
+      <h3 id="modal-title">إضافة عنصر جديد</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="admin-cancel-btn" onclick="closeModal()">إلغاء</button>
+        <button class="admin-save-btn" id="modal-save-btn" onclick="saveModalData()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
